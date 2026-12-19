@@ -77,12 +77,10 @@ if(document.getElementById('kavezo')){
     {
       const ink=clamp((p-.04)/.33);
       panels[1].style.opacity=ink;
-      built.style.setProperty('--draft',clamp((p-.29)/.21)*.38);
     }
-    const reveal=clamp((p-.57)/.38);
-    built.style.opacity=p>.28?'1':'0';
-    built.style.setProperty('--edge',(114*reveal-7)+'%');
-
+    const phase=clamp((p-.48)/.49), light=phase*phase*(3-2*phase);
+    built.style.opacity=String(light);
+    built.style.filter=phase>0&&phase<1?'saturate('+(.42+.58*light)+')':'none';
     if(notes)notes.style.opacity=clamp((p-.38)/.1);
     for(const {g,start,duration} of groups){
       const q=clamp((p-start)/duration);
