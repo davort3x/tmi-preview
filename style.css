@@ -541,3 +541,34 @@ article h3{margin:1.45em 0 .6em}
 }
 @media(max-width:1079px){html{scrollbar-gutter:stable}}
 @media(max-width:480px){#menu .menu-panel{width:100%;max-width:100%}}
+
+
+footer .creator{color:inherit;font-size:13px;display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 .45em;min-height:44px;line-height:1.4}
+footer .creator strong{color:#ead2bb;letter-spacing:-.035em}
+footer .creator:is(:hover,:focus-visible) strong{color:#fff5ea;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1100px){footer .creator{margin-inline-start:auto}}
+/* Ivory figures, consistent lift independent of the length of the number. */
+.numbers div b,.numbers div:hover b{color:#fff2db;background:none;filter:none;letter-spacing:-.045em;font-variant-numeric:lining-nums tabular-nums}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .numbers div b{transition:translate .5s cubic-bezier(.2,.7,.2,1),color .45s}
+ .numbers div:hover b{translate:0 -5px;color:#fffaf0}
+}
+@media(forced-colors:active){.numbers div b{color:CanvasText}}
+#uzlet h1,#uzlet .intro p{hyphens:none;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+#uzlet h1{white-space:nowrap}
+@media(max-width:900px) and (orientation:landscape){
+ #uzlet .plate{left:clamp(calc(100% - 100cqh),36%,50%)}
+}
+@media(max-width:1079px) and (max-aspect-ratio:5/4) and (min-height:501px){
+ #uzlet [data-tm-stage]{background:#211e1b}
+ #uzlet .viewport{top:-7%;bottom:33%;mask-image:linear-gradient(#000 69%,transparent);-webkit-mask-image:linear-gradient(#000 69%,transparent)}
+ #uzlet .plate{left:clamp(calc(100% - 100cqh),calc(50% - 34cqh),100cqh)}
+ #uzlet .intro{justify-content:flex-end;padding-bottom:clamp(24px,5.5svh,64px);background:linear-gradient(0deg,#181614 0%,#211e1bce 35%,#211e1b66 53%,transparent 71%)}
+ #uzlet .intro h1{font-size:min(9.25vw,6.3svh,66px)}
+ #uzlet .intro p{max-width:36em;margin-block:clamp(14px,2.25svh,24px);text-wrap:pretty}
+}
+@media(max-width:360px){
+ #uzlet .intro p{font-size:16px;line-height:1.4}
+ .bar .languages :is(a,span){min-width:29px}
+ .bar .btn{padding-inline:7px;font-size:13px}
+}
