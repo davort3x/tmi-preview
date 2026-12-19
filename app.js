@@ -1,4 +1,14 @@
 const menu=document.querySelector('#menu'),opener=document.querySelector('#openMenu');
+const panel=menu.querySelector('.menu-panel');
+const dismissArea=menu.querySelector('.dismiss-area');
+function outside(e){return e.target===menu||e.target===dismissArea}
+function dismiss(e){
+ if(e.cancelable)e.preventDefault();
+ closeMenu();
+}
+dismissArea?.addEventListener('pointerdown',dismiss);
+dismissArea?.addEventListener('touchstart',dismiss,{passive:false});
+dismissArea?.addEventListener('click',dismiss);
 let down=null,closing=false,timer;
 function finishMenu(){
  clearTimeout(timer);
@@ -13,10 +23,10 @@ function closeMenu(immediate=false){
  if(immediate||matchMedia('(prefers-reduced-motion: reduce)').matches)return finishMenu();
  if(closing)return;
  closing=true;
- timer=setTimeout(finishMenu,410);
+ timer=setTimeout(finishMenu,580);
 }
 menu.ontransitionend=e=>{
- if(closing&&e.target===menu&&e.propertyName==='opacity')finishMenu();
+ if(closing&&e.target===panel&&e.propertyName==='transform')finishMenu();
 };
 opener.onclick=()=>{
  down=null;
@@ -29,15 +39,15 @@ menu.oncancel=e=>{e.preventDefault();closeMenu()};
 menu.onpointerdown=e=>{down=[e.clientX,e.clientY]};
 menu.onpointercancel=()=>{down=null};
 menu.addEventListener('touchend',e=>{
- if(e.target!==menu||e.touches.length)return;
+ if(!outside(e)||e.touches.length)return;
  if(e.cancelable)e.preventDefault();
  closeMenu();
 },{passive:false});
-menu.onpointerup=e=>{if(e.target===menu)closeMenu()};
+menu.onpointerup=e=>{if(outside(e))closeMenu()};
 menu.onclick=e=>{
  const tap=down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<16;
  down=null;
- if(e.target===menu||tap||e.target.closest('button,a'))closeMenu();
+ if(outside(e)||tap||e.target.closest('button,a'))closeMenu();
 };
 matchMedia('(min-width:1080px)').onchange=e=>{if(e.matches)closeMenu(true)};
 const language=document.querySelector('.languages a');
