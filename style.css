@@ -274,7 +274,6 @@ header{box-shadow:0 1px 0 #ffffff18}
 :is(.btn,.textlink,.pick label,.pick a,button,.contact-list a,dialog a,summary){position:relative;overflow:hidden;isolation:isolate}
 :is(.btn,.textlink,.pick label,.pick a,button,.contact-list a,dialog a,summary)::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 25%,#fff1 38%,#fff6 50%,#fff1 62%,transparent 75%);transform:translateX(-112%);z-index:1}
 :is(.btn,.textlink,.pick label,.pick a,button,.contact-list a,dialog a,summary):is(:hover,:focus-visible,:active,:focus-within)::before{animation:metalPass .88s cubic-bezier(.25,.6,.35,1) both}
-@keyframes metalPass{to{transform:translateX(112%)}}
 }
 .company>section{scroll-margin-top:clamp(32px,4vw,72px)}
 
@@ -406,6 +405,52 @@ main .call .btn{padding-block:12px;min-height:48px}
  #inquiry .btn{grid-column:2;justify-self:end;align-self:end;min-width:min(100%,184px)}
 }
 #inquiry small{text-align:left;text-wrap:balance;hyphens:none;font-size:clamp(14px,1vw,16px);line-height:1.4}
+
+/* Company columns share outer edges without inheriting split's vertical spacing. */
+.company{padding-block:clamp(34px,3.6vw,68px)}
+.company #rolunk{gap:0}
+.company #rolunk h2{margin:0 0 clamp(14px,1.15vw,22px)}
+.company #rolunk p:first-child{font-size:inherit;line-height:inherit}
+.company #rolunk p+p{margin-top:.85em}
+.company #rolunk p:last-of-type{margin-bottom:20px}
+.company #rolunk .textlink{margin-top:0}
+.company #teruletek h2{margin-bottom:clamp(14px,1.15vw,22px)}
+@media(min-width:900px){
+ .company{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .company #rolunk .textlink{margin-top:auto}
+}
+body :is(.btn,.textlink,.pick a){justify-content:center;text-align:center;max-width:100%}
+body :is(.btn,.textlink,.pick a)::after{display:none}
+body :is(.btn,.textlink,.pick a,.pick label,button,.contact-list a,dialog a,summary){overflow:clip}
+@keyframes metalPass{0%{transform:translateX(-112%)}99%{transform:translateX(112%);opacity:1}100%{transform:translateX(-112%);opacity:0}}
+#uzlet [data-tm-stage]{height:auto!important;min-height:100svh}
+#uzlet .intro{min-width:0;padding-top:calc(var(--bar) + 16px)}
+#uzlet .intro p,.call p,#kapcsolat>div>p,article td p{text-align:left;text-wrap:pretty}
+article :is(td,li,a,p){overflow-wrap:anywhere}
+article td{font-size:1rem}
+@media(max-width:679px){
+ #inquiry .btn,.feature .textlink,.company .textlink,.call .btn{width:100%}
+ .company{gap:32px}
+ .company #teruletek h2{max-width:26em}
+ .company #rolunk p,.feature>div>p{hyphenate-limit-chars:8 3 3}
+ footer .legal-links{font-size:0;display:flex;flex-wrap:wrap;gap:0 16px}
+ footer .legal-links a{font-size:14px;min-height:44px}
+}
+@media(max-height:500px) and (min-width:520px){
+ :root{--bar:60px}
+ #uzlet .intro{display:grid;grid-template-columns:1.08fr 1fr;align-content:center;align-items:center;gap:10px 4vw;padding-block:calc(var(--bar) + 14px) 14px;background:linear-gradient(90deg,#191511b8,#191511aa)}
+ #uzlet .intro h1{grid-row:1/3;font-size:min(4.4vw,10svh);overflow-wrap:normal}
+ #uzlet .intro p{margin:0;line-height:1.32;font-size:16px}
+ #uzlet .intro .btn{min-height:44px;padding-block:9px;justify-self:start;min-width:0}
+ dialog{padding:4px 16px;max-height:calc(100svh - 16px);margin-top:8px}
+ dialog a,dialog button{min-height:44px}
+}
+#inquiry .selected>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin-top:10px}
+#inquiry .selected button{margin:0;width:100%;padding:10px 14px;gap:10px;line-height:1.32;text-align:left;overflow-wrap:anywhere}
+#inquiry .selected button:after{flex:none}
+@media(max-width:479px){
+ .company #rolunk p,.feature>div>p,article p{text-align:left;text-wrap:pretty}
+}
 
 #inquiry [role=status]:empty,#inquiry [hidden]{display:none}
 #inquiry .btn:disabled{cursor:progress;opacity:.8}
