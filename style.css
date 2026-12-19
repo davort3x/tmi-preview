@@ -572,3 +572,23 @@ footer .creator:is(:hover,:focus-visible) strong{color:#fff5ea;text-decoration:u
  .bar .languages :is(a,span){min-width:29px}
  .bar .btn{padding-inline:7px;font-size:13px}
 }
+
+/* Shared centre lines for figures, captions and desktop navigation */
+#szamok>div{align-items:center;text-align:center;text-wrap:balance;min-width:0;padding-inline:0}
+#szamok b{margin-inline:0;letter-spacing:0}
+@media(min-width:900px){
+ #szamok.numbers{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #szamok>div{padding-inline:min(.8vw,14px)}
+ #szamok.numbers>div>b{font-size:min(5.35vw,94px)}
+}
+@media(min-width:1080px){
+ .bar{position:relative;justify-content:flex-start;gap:clamp(8px,1vw,18px)}
+ .bar .languages{margin-left:auto}
+ .bar nav{position:absolute;left:50%;transform:translateX(-50%);width:max-content;white-space:nowrap;gap:clamp(16px,2vw,38px)}
+ .bar nav a{font-size:clamp(16px,1.24vw,20px)}
+}
+@media(min-width:1080px) and (max-width:1240px){
+ .bar nav{gap:16px}
+ .bar .btn{min-width:104px;padding-inline:12px}
+ .bar .languages :is(a,span){min-width:34px}
+}
