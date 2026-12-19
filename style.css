@@ -277,3 +277,26 @@ header{box-shadow:0 1px 0 #ffffff18}
 @keyframes metalPass{to{transform:translateX(112%)}}
 }
 .company>section{scroll-margin-top:clamp(32px,4vw,72px)}
+
+/* Keep photographic numerals inside their paint box, including the last glyph. */
+.numbers b,.feature .index{
+  font-variant-numeric:lining-nums tabular-nums;
+  letter-spacing:0;line-height:1.12;
+  padding-inline:.055em .095em;margin-left:-.055em;
+  width:max-content;overflow:visible
+}
+.numbers b{font-size:min(6.05vw,108px)}
+@media(max-width:899px){.numbers b{font-size:10.35vw}}
+@media(min-width:900px){
+  #kapcsolat,.company{align-items:stretch}
+  #kapcsolat>div,#inquiry,#inquiry>label:last-of-type,
+  .company #rolunk,.company #teruletek,.company #rolunk>div{
+    display:flex;flex-direction:column;min-width:0
+  }
+  #kapcsolat .contact-list{flex:1;grid-template-rows:repeat(3,1fr);gap:clamp(12px,1vw,20px)}
+  #inquiry>label:last-of-type,#inquiry textarea,.company #rolunk>div{flex:1 0 auto}
+  #inquiry>.btn,.company .textlink{align-self:flex-start}
+  .company #rolunk p:last-of-type{margin-bottom:26px}
+  .company #rolunk .textlink{margin-top:auto}
+  .company .sectors{flex:1;grid-template-rows:repeat(5,1fr)}
+}
