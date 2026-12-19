@@ -89,27 +89,44 @@ if(document.getElementById('kavezo')){
 
   }
   let elapsed=0,previous=null,frame=0,visible=false,done=false;
+  const cafe=root.id==='kavezo';
+  const bar=cafe?document.querySelector('header'):null;
+  let observer,barHeight=-1,started=false;
   function tick(now){
     if(previous!==null)elapsed+=Math.min(now-previous,100);
     previous=now;
     const p=clamp(elapsed/4800);
     paint(p);
     if(p<1)frame=requestAnimationFrame(tick);
-    else {done=true;observer.disconnect()}
+    else {done=true;if(!cafe)observer.disconnect()}
   }
   function sync(){
     cancelAnimationFrame(frame);
     previous=null;
-    if(!motion.matches||done){paint(1);done=true;observer.disconnect();return}
+    if(!motion.matches||done){paint(1);done=true;if(!cafe)observer.disconnect();return}
     if(visible&&!document.hidden)frame=requestAnimationFrame(tick);
   }
-  const observer=new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting&&entry.intersectionRatio>=.2;
-    sync();
-  },{threshold:[0,.2]});
+  function watch(){
+    const height=bar?Math.ceil(bar.getBoundingClientRect().height):0;
+    if(height===barHeight)return;
+    barHeight=height;
+    observer?.disconnect();
+    observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(cafe&&!entry.isIntersecting&&motion.matches){
+          elapsed=0;started=false;done=false;paint(0);
+        }
+        if(entry.isIntersecting&&entry.intersectionRatio>=(cafe ? .75 : .2))started=true;
+        visible=started&&entry.isIntersecting&&entry.intersectionRatio>=.2;
+      }
+      sync();
+    },{rootMargin:'-'+height+'px 0px 0px 0px',threshold:cafe?[0,.2,.75]:[0,.2]});
+    observer.observe(cafe?stage.querySelector('.viewport'):root);
+  }
   paint(0);
   root.setAttribute('data-tm-ready','');
-  observer.observe(root);
+  watch();
+  if(bar&&'ResizeObserver' in window)new ResizeObserver(watch).observe(bar);
   document.addEventListener('visibilitychange',sync);
   motion.addEventListener('change',sync);
   sync();

@@ -455,6 +455,8 @@ article td{font-size:1rem}
  .company .sectors span{padding-block:5px}
  .company .sectors svg{width:clamp(33px,2.8vw,41px)}
 }
+/* Keep the cafe trigger reachable on short landscape screens. */
+#kavezo [data-tm-stage]{min-height:0;max-height:calc(100svh - var(--bar))}
 
 #inquiry [role=status]:empty,#inquiry [hidden]{display:none}
 #inquiry .btn:disabled{cursor:progress;opacity:.8}
