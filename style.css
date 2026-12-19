@@ -402,6 +402,7 @@ main .call .btn{padding-block:12px;min-height:48px}
  #kapcsolat{grid-template-columns:minmax(0, .82fr) minmax(0,1.18fr);gap:6vw}
  #kapcsolat .contact-list{flex:0 0 auto;margin-top:auto;padding-top:22px}
  #kapcsolat .contact-list a{min-height:clamp(60px,4.45vw,78px)}
- #inquiry small{grid-column:1;align-self:center;line-height:1.4}
+ #inquiry small{grid-column:1/-1;align-self:center;line-height:1.4}
  #inquiry .btn{grid-column:2;justify-self:end;align-self:end;min-width:min(100%,184px)}
 }
+#inquiry small{text-align:left;text-wrap:balance;hyphens:none;font-size:clamp(14px,1vw,16px);line-height:1.4}
