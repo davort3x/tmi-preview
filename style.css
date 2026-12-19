@@ -432,7 +432,7 @@ article td{font-size:1rem}
  #inquiry .btn,.feature .textlink,.company .textlink,.call .btn{width:100%}
  .company{gap:32px}
  .company #teruletek h2{max-width:26em}
- .company #rolunk p,.feature>div>p{hyphenate-limit-chars:8 3 3}
+ .company #rolunk p,.feature>div>p{text-align:justify;text-align-last:start;text-wrap:wrap;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3}
  footer .legal-links{font-size:0;display:flex;flex-wrap:wrap;gap:0 16px}
  footer .legal-links a{font-size:14px;min-height:44px}
 }
@@ -449,7 +449,7 @@ article td{font-size:1rem}
 #inquiry .selected button{margin:0;width:100%;padding:10px 14px;gap:10px;line-height:1.32;text-align:left;overflow-wrap:anywhere}
 #inquiry .selected button:after{flex:none}
 @media(max-width:479px){
- .company #rolunk p,.feature>div>p,article p{text-align:left;text-wrap:pretty}
+ article p{text-align:left;text-wrap:pretty}
 }
 @media(min-width:900px){
  .company .sectors span{padding-block:5px}
