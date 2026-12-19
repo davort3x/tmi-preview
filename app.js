@@ -6,13 +6,37 @@ menu.onpointerdown=e=>outside=beyond(e);
 menu.onpointercancel=()=>outside=false;
 menu.onclick=e=>{if(e.target.closest('button,a')||(outside&&beyond(e)))menu.close();outside=false};
 matchMedia('(min-width:1080px)').onchange=e=>{if(e.matches)menu.close()};
-document.querySelector('form')?.addEventListener('submit',event=>{
- event.preventDefault();
- const f=new FormData(event.currentTarget);
- const lines=['Név','Email cím','Telefonszám','Üzenet'].map(k=>k+': '+f.get(k));
- const choices=f.getAll('Szolgáltatás');if(choices.length)lines.unshift('Szolgáltatások: '+choices.join(', '));
- location.href='mailto:info@tminet.hu?subject=TMI%20%7C%20Aj%C3%A1nlatk%C3%A9r%C3%A9s&body='+encodeURIComponent(lines.join('\r\n'));
-});
+const inquiry=document.querySelector('#inquiry');
+if(inquiry){
+ const status=inquiry.querySelector('[role=status]'),send=inquiry.querySelector('button.btn');
+ const fields=()=>{const f=new FormData(inquiry);return JSON.stringify({
+  name:f.get('Név'),email:f.get('Email cím'),phone:f.get('Telefonszám'),
+  message:f.get('Üzenet'),'Szolgáltatások':f.getAll('Szolgáltatás').join(', '),
+  _gotcha:f.get('_gotcha')
+ })};
+ const idle=send.textContent;
+ inquiry.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(send.disabled)return;
+  const body=fields(),controller=new AbortController();
+  send.disabled=true;send.textContent='Küldés…';status.textContent='';
+  const timer=setTimeout(()=>controller.abort(),18000);
+  try{
+   const response=await fetch(inquiry.action,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body,signal:controller.signal,credentials:'omit'});
+   const result=await response.json();
+   if(!response.ok||!result||result.errors?.length||result.error||result.ok===false)throw Error();
+   if(fields()===body){
+    inquiry.reset();
+    document.querySelector('.pick input')?.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+   status.textContent='Köszönjük! Üzenetét elküldtük.';
+  }catch{
+   status.textContent='A küldést nem sikerült megerősíteni. Kérjük, próbálja újra később.';
+  }finally{
+   clearTimeout(timer);send.disabled=false;send.textContent=idle;
+  }
+ });
+}
 const header=document.querySelector('header');
 function pin(){header.classList.toggle('fixed',scrollY>28)}
 addEventListener('scroll',pin,{passive:true});pin();

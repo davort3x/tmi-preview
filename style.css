@@ -406,3 +406,7 @@ main .call .btn{padding-block:12px;min-height:48px}
  #inquiry .btn{grid-column:2;justify-self:end;align-self:end;min-width:min(100%,184px)}
 }
 #inquiry small{text-align:left;text-wrap:balance;hyphens:none;font-size:clamp(14px,1vw,16px);line-height:1.4}
+
+#inquiry [role=status]:empty,#inquiry [hidden]{display:none}
+#inquiry .btn:disabled{cursor:progress;opacity:.8}
+#inquiry [role=status]{color:#fff5eb}
