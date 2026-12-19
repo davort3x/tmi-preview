@@ -149,7 +149,7 @@ if(document.getElementById('kavezo')){
   }
   let elapsed=0,previous=null,frame=0,visible=false,done=false;
   const cafe=root.id==='kavezo';
-  const bar=cafe?document.querySelector('header'):null;
+  const bar=document.querySelector('header');
   let observer,barHeight=-1,started=false;
   function tick(now){
     if(previous!==null)elapsed+=Math.min(now-previous,100);
@@ -157,12 +157,14 @@ if(document.getElementById('kavezo')){
     const p=clamp(elapsed/4800);
     paint(p);
     if(p<1)frame=requestAnimationFrame(tick);
-    else {done=true;if(!cafe)observer.disconnect()}
+    else done=true;
   }
   function sync(){
     cancelAnimationFrame(frame);
     previous=null;
-    if(!motion.matches||done){paint(1);done=true;if(!cafe)observer.disconnect();return}
+    if(!motion.matches){paint(1);return}
+    if(done)return;
+    paint(clamp(elapsed/4800));
     if(visible&&!document.hidden)frame=requestAnimationFrame(tick);
   }
   function watch(){
@@ -172,8 +174,8 @@ if(document.getElementById('kavezo')){
     observer?.disconnect();
     observer=new IntersectionObserver(entries=>{
       for(const entry of entries){
-        if(cafe&&!entry.isIntersecting&&motion.matches){
-          elapsed=0;started=false;done=false;paint(0);
+        if(!entry.isIntersecting){
+          elapsed=0;started=false;done=false;
         }
         if(entry.isIntersecting&&entry.intersectionRatio>=(cafe ? .75 : .2))started=true;
         visible=started&&entry.isIntersecting&&entry.intersectionRatio>=.2;
