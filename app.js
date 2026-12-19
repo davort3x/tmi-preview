@@ -36,9 +36,9 @@ if(document.querySelector('#inquiry')?.elements){
 }
 
 
-// TETT Motion · scroll-driven fit-out
+// TETT Motion · automatic fit-out
 if(document.getElementById('kavezo')){
- const motion=matchMedia('(min-height:480px) and (prefers-reduced-motion:no-preference)');
+ const motion=matchMedia('(prefers-reduced-motion:no-preference)');
  const clamp=v=>Math.min(1,Math.max(0,v));
  function mountMotion(root){
   const stage=root.querySelector('[data-tm-stage]'),panels=stage.querySelectorAll('[data-tm-panel]');
@@ -47,19 +47,9 @@ if(document.getElementById('kavezo')){
     const at=parseFloat(g.style.getPropertyValue('--at')),duration=parseFloat(g.style.getPropertyValue('--dur'));
     return {g,start:isNaN(at) ? .055+i*.24/list.length:.045+(at-.85)*.11,duration:duration?duration*.125:.2};
   });
-  const intro=root.querySelector('.intro');
   let last=-1;
   function paint(p){
     if(last===p)return;last=p;
-    if(intro){
-      const t=clamp(p/.20);
-      const fade=t*t*(3-2*t);
-      intro.style.opacity=1-fade;
-      intro.style.visibility=fade===1?'hidden':'visible';
-      intro.style.transform='translateY('+(-28*fade)+'px)';
-    }
-    // First screen: finish fading the copy, hold the bare room, then draw.
-    if(intro)p=clamp((p-.20)/.80);
     {
       const ink=clamp((p-.04)/.33);
       panels[1].style.opacity=ink;
@@ -76,30 +66,33 @@ if(document.getElementById('kavezo')){
     }
 
   }
+  let elapsed=0,previous=null,frame=0,visible=false,done=false;
+  function tick(now){
+    if(previous!==null)elapsed+=Math.min(now-previous,100);
+    previous=now;
+    const p=clamp(elapsed/4800);
+    paint(p);
+    if(p<1)frame=requestAnimationFrame(tick);
+    else {done=true;observer.disconnect()}
+  }
+  function sync(){
+    cancelAnimationFrame(frame);
+    previous=null;
+    if(!motion.matches||done){paint(1);done=true;observer.disconnect();return}
+    if(visible&&!document.hidden)frame=requestAnimationFrame(tick);
+  }
+  const observer=new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting&&entry.intersectionRatio>=.2;
+    sync();
+  },{threshold:[0,.2]});
+  paint(0);
   root.setAttribute('data-tm-ready','');
-  let start,travel;
-  return {
-   measure(){
-    start=root.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0);
-    travel=Math.max(1,root.offsetHeight-stage.offsetHeight);
-   },
-   render(y){
-    const p=clamp((y-start)/travel);
-    paint(motion.matches?p:(intro?0:1))
-   }
-  };
+  observer.observe(root);
+  document.addEventListener('visibilitychange',sync);
+  motion.addEventListener('change',sync);
+  sync();
  }
- const scenes=Array.from(document.querySelectorAll('[data-tm]'),mountMotion);
- let frame=0;
- function update(){frame=0;const y=scrollY;for(const scene of scenes)scene.render(y)}
- function schedule(){if(!frame&&motion.matches)frame=requestAnimationFrame(update)}
- function measure(){for(const scene of scenes)scene.measure();update()}
- measure();
- addEventListener('scroll',schedule,{passive:true});
- addEventListener('resize',measure);
- addEventListener('pageshow',measure);
- motion.addEventListener('change',measure);
- if('ResizeObserver' in window)new ResizeObserver(measure).observe(document.body);
+ if('IntersectionObserver' in window)document.querySelectorAll('[data-tm]').forEach(mountMotion);
  function openTarget(){const t=document.getElementById(location.hash.slice(1));if(t?.matches('details'))t.open=true}
  addEventListener('hashchange',openTarget);openTarget();
 }
