@@ -358,3 +358,50 @@ body :is(#main,header,main,footer,dialog) :is(.btn,.textlink,.pick label,.pick a
 #main .pick label:has(:checked){background:var(--edgewall);color:var(--paper);--accent:var(--stone)}
 .pick input{color:inherit}
 :is(.btn,.textlink,.pick label,.pick a,.selected button):active{box-shadow:inset 0 2px 4px #38261430}
+
+#szolgaltatasok :is(p,li,summary),main .call p,#kapcsolat p{
+ text-align:left;text-wrap:pretty;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal
+}
+#szolgaltatasok details p{font-size:clamp(15px,1.06vw,18px);line-height:1.5;margin-bottom:14px}
+#szolgaltatasok li{grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;padding-block:10px}
+#szolgaltatasok li:before{content:none}
+#szolgaltatasok li svg{width:19px;height:19px;margin-top:calc(.74em - 9px);color:#735e4e}
+#szolgaltatasok .pick{margin-block:18px 24px;flex-wrap:wrap}
+@media(min-width:900px){
+ #szolgaltatasok{grid-template-columns:28% minmax(0,1fr);gap:4vw}
+ #szolgaltatasok>h2{font-size:clamp(35px,3.65vw,68px)}
+ #szolgaltatasok details{--rail:clamp(36px,3vw,60px)}
+ #szolgaltatasok summary{font-size:clamp(19px,1.72vw,32px)}
+}
+main .call{display:flex;flex-direction:column;align-items:center;gap:19px;padding-block:clamp(28px,2.7vw,50px);text-align:center}
+main .call h2{font-size:clamp(26px,3vw,54px);line-height:1.11;max-width:none;margin:0;text-wrap:balance}
+main .call p{margin:12px 0 0;text-align:center;text-align-last:center;text-wrap:balance}
+main .call .btn{padding-block:12px;min-height:48px}
+#kapcsolat{padding-block:clamp(36px,4vw,76px)}
+#kapcsolat h2{margin:0;font-size:clamp(32px,3.25vw,54px);line-height:1.06;text-wrap:balance}
+#kapcsolat>div>p{margin:14px 0 0;font-size:clamp(16px,1.1vw,19px)}
+#kapcsolat .contact-list{margin-top:24px;gap:10px}
+#kapcsolat .contact-list a{min-height:58px;grid-template-columns:clamp(46px,4vw,62px) minmax(0,1fr);padding-block:9px;font-size:clamp(16px,1.15vw,20px)}
+#kapcsolat .contact-list .contact-phone{font-size:clamp(19px,1.45vw,24px)}
+#kapcsolat .contact-list span{min-height:24px;padding-inline:clamp(12px,1.25vw,20px)}
+#kapcsolat .contact-list svg{width:20px}
+#inquiry label,#inquiry small{margin:0}
+#inquiry label{font-size:16px;line-height:1.35}
+#inquiry :is(input,textarea){margin-top:6px;padding:9px 12px;min-height:44px}
+#inquiry textarea{height:94px;min-height:94px}
+#inquiry .btn{min-height:48px;padding-block:12px}
+#inquiry .selected{margin:0}
+#kapcsolat #inquiry{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:stretch}
+#inquiry .btn{justify-self:start}
+@media(min-width:680px){
+ #kapcsolat #inquiry{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+ #inquiry>*{grid-column:1/-1}
+ #inquiry label:nth-of-type(2),#inquiry label:nth-of-type(3){grid-column:auto}
+}
+@media(min-width:900px){
+ #kapcsolat{grid-template-columns:minmax(0, .82fr) minmax(0,1.18fr);gap:6vw}
+ #kapcsolat .contact-list{flex:0 0 auto;margin-top:auto;padding-top:22px}
+ #kapcsolat .contact-list a{min-height:clamp(60px,4.45vw,78px)}
+ #inquiry small{grid-column:1;align-self:center;line-height:1.4}
+ #inquiry .btn{grid-column:2;justify-self:end;align-self:end;min-width:min(100%,184px)}
+}
