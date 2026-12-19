@@ -1,11 +1,43 @@
-const menu=document.querySelector('#menu'), opener=document.querySelector('#openMenu');
-let outside=false;
-opener.onclick=()=>menu.showModal();
-const beyond=e=>{const r=menu.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
-menu.onpointerdown=e=>outside=beyond(e);
-menu.onpointercancel=()=>outside=false;
-menu.onclick=e=>{if(e.target.closest('button,a')||(outside&&beyond(e)))menu.close();outside=false};
-matchMedia('(min-width:1080px)').onchange=e=>{if(e.matches)menu.close()};
+const menu=document.querySelector('#menu'),opener=document.querySelector('#openMenu');
+let down=null;
+function closeMenu(){
+ down=null;menu.close();opener.setAttribute('aria-expanded','false');
+}
+opener.onclick=()=>{down=null;menu.showModal();opener.setAttribute('aria-expanded','true')};
+menu.onclose=()=>opener.setAttribute('aria-expanded','false');
+menu.onpointerdown=e=>{down=[e.clientX,e.clientY]};
+menu.onpointercancel=()=>{down=null};
+menu.onclick=e=>{
+ const tap=down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<10;
+ down=null;
+ if(tap||e.target.closest('button,a'))closeMenu();
+};
+matchMedia('(min-width:1080px)').onchange=e=>{if(e.matches)closeMenu()};
+const language=document.querySelector('.languages a');
+if(language?.href){
+ const target=new URL(language.href);
+ const sections=[...document.querySelectorAll('main section[id],main details[id]')];
+ const checks=[...document.querySelectorAll('.pick input')];
+ if(checks.length){
+  const chosen=new URLSearchParams(location.search).get('services');
+  if(chosen&&/^[1-4]{1,4}$/.test(chosen)){
+   checks.forEach((c,i)=>c.checked=chosen.includes(String(i+1)));
+   const clean=new URL(location.href);clean.searchParams.delete('services');
+   history.replaceState(history.state,'',clean);
+  }
+ }
+ function retain(){
+  const selected=checks.map((c,i)=>c.checked?i+1:'').join('');
+  if(selected)target.searchParams.set('services',selected);else target.searchParams.delete('services');
+  const line=Math.min(innerHeight*.4,240);
+  const active=sections.filter(s=>{const r=s.getBoundingClientRect();return r.top<=line&&r.bottom>line&&(!s.matches('details')||s.open)});
+  const anchor=active.find(s=>'#'+s.id===location.hash)||active.pop()||sections.find(s=>{const b=s.getBoundingClientRect();return b.top>=0&&b.top<innerHeight*.55});
+  target.hash=anchor&&anchor.id!=='uzlet'?anchor.id:'';
+  language.href=target.href;
+ }
+ language.addEventListener('click',retain);
+ language.addEventListener('focus',retain);
+}
 const inquiry=document.querySelector('#inquiry');
 if(inquiry){
  const status=inquiry.querySelector('[role=status]'),send=inquiry.querySelector('button.btn');
